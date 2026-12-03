@@ -15,10 +15,11 @@ dependency-update shape for shikanime-labs repos.
 
 - `config:best-practices` — Renovate's official recommended base preset
   (scheduling, grouping, pin digest policy).
-- `security:openssf-scorecard` — official preset that keeps
-  OSSF Scorecard workflow pins current.
-- `nix.enabled` — turns on the nix manager so flake inputs and nix-pinned
-  dependencies get updates.
+- `security:openssf-scorecard` — official preset that adds OSSF
+  Scorecard badges to matching dependency PRs.
+- `nix.enabled` — turns on the nix manager so `flake.nix` inputs and
+  `flake.lock` get updates. Pins in other Nix files, such as
+  `package.nix`, are not touched.
 
 ## Propagation
 
