@@ -1,11 +1,43 @@
 {
+  description = "Organization profile and metadata for Shikanime Labs";
+
   inputs = {
-    devenv.url = "github:cachix/devenv";
-    devlib.url = "github:shikanime-labs/devlib";
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    git-hooks.url = "github:cachix/git-hooks.nix";
+    devenv = {
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
+      };
+      url = "github:cachix/devenv";
+    };
+
+    devlib = {
+      inputs = {
+        devenv.follows = "devenv";
+        flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+      url = "github:shikanime-labs/devlib";
+    };
+
+    flake-parts = {
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+      url = "github:hercules-ci/flake-parts";
+    };
+
+    git-hooks = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:cachix/git-hooks.nix";
+    };
+
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    treefmt-nix.url = "github:numtide/treefmt-nix";
+
+    treefmt-nix = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:numtide/treefmt-nix";
+    };
   };
 
   nixConfig = {
@@ -37,17 +69,19 @@
         git-hooks.flakeModule
         treefmt-nix.flakeModule
       ];
+
       perSystem = { pkgs, ... }: {
         devenv.shells.default = {
           imports = [
             devlib.devenvModules.git
             devlib.devenvModules.nix
-            devlib.devenvModules.shikanime-studio
+            devlib.devenvModules.shell
           ];
 
           packages = [ pkgs.skaffold ];
         };
       };
+
       systems = [
         "x86_64-linux"
         "aarch64-linux"
